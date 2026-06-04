@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.AppointmentCreatePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Randevu Al"
+    BackgroundColor="{StaticResource Cream}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="16">
+            <Label Text="Randevu Oluştur" Style="{StaticResource PageTitle}" />
+            <Label Text="Hizmet, personel, tarih ve saat seçerek randevunuzu planlayın." Style="{StaticResource MutedText}" />
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Randevu Bilgileri" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Picker Title="Hizmet seçin" ItemsSource="{Binding Services}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedService}" />
+                    </Border>
+                    <Border Style="{StaticResource InputBorder}">
+                        <Picker Title="Personel seçin" ItemsSource="{Binding Employees}" ItemDisplayBinding="{Binding FullName}" SelectedItem="{Binding SelectedEmployee}" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Style="{StaticResource InputBorder}">
+                            <DatePicker Date="{Binding SelectedDate}" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}">
+                            <TimePicker Time="{Binding SelectedTime}" />
+                        </Border>
+                    </Grid>
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry Placeholder="Not ekleyin" Text="{Binding Note}" />
+                    </Border>
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding IsConfirmed}" />
+                        <Label Text="Randevu bilgilerimi onaylıyorum" VerticalOptions="Center" TextColor="{StaticResource Ink}" />
+                    </HorizontalStackLayout>
+                    <Button Text="Randevu Oluştur" Command="{Binding CreateCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

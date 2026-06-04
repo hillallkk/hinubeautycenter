@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Primary">#B45A74</Color>
+    <Color x:Key="PrimaryDark">#7E3650</Color>
+    <Color x:Key="PrimaryDarkText">#3B2830</Color>
+    <Color x:Key="Secondary">#F5DDE3</Color>
+    <Color x:Key="SecondaryDarkText">#8A5060</Color>
+    <Color x:Key="Tertiary">#C89B3C</Color>
+
+    <Color x:Key="PowderPink">#F8E7EB</Color>
+    <Color x:Key="BlushPink">#E9A8B8</Color>
+    <Color x:Key="Rose">#B45A74</Color>
+    <Color x:Key="DeepRose">#7E3650</Color>
+    <Color x:Key="SoftGold">#E8C875</Color>
+    <Color x:Key="Gold">#C89B3C</Color>
+    <Color x:Key="Cream">#FFF8F5</Color>
+    <Color x:Key="Ink">#3B2830</Color>
+
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Magenta">#B45A74</Color>
+    <Color x:Key="MidnightBlue">#3B2830</Color>
+    <Color x:Key="OffBlack">#1f1f1f</Color>
+
+    <Color x:Key="Gray100">#F6EEF1</Color>
+    <Color x:Key="Gray200">#E7D7DC</Color>
+    <Color x:Key="Gray300">#CDB9C0</Color>
+    <Color x:Key="Gray400">#A99098</Color>
+    <Color x:Key="Gray500">#806870</Color>
+    <Color x:Key="Gray600">#604A52</Color>
+    <Color x:Key="Gray900">#3B2830</Color>
+    <Color x:Key="Gray950">#24171C</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="PowderPinkBrush" Color="{StaticResource PowderPink}"/>
+    <SolidColorBrush x:Key="CreamBrush" Color="{StaticResource Cream}"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource Gold}"/>
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource Ink}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+</ResourceDictionary>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.AdminDashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Admin Panel"
+    BackgroundColor="{StaticResource Cream}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="16">
+            <Label Text="Admin Panel" Style="{StaticResource PageTitle}" />
+            <Label Text="Randevu, hizmet ve personel özetleri." Style="{StaticResource MutedText}" />
+            <CollectionView ItemsSource="{Binding Metrics}">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,10,12" Style="{StaticResource CardBorder}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Icon}" FontSize="22" TextColor="{Binding AccentColor}" />
+                                <Label Text="{Binding Value}" FontSize="26" FontFamily="OpenSansSemibold" TextColor="{StaticResource Ink}" />
+                                <Label Text="{Binding Title}" Style="{StaticResource MutedText}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Yönetim" Style="{StaticResource SectionTitle}" />
+                    <Button Text="Personelleri Yönet" Command="{Binding EmployeesCommand}" />
+                    <Button Text="Randevuları Görüntüle" Style="{StaticResource SecondaryButton}" Command="{Binding AppointmentsCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

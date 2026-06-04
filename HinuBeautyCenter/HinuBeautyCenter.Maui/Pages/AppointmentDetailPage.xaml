@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.AppointmentDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Randevu Detayı"
+    BackgroundColor="{StaticResource Cream}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="16">
+            <Label Text="Randevu Detayı" Style="{StaticResource PageTitle}" />
+            <Border Style="{StaticResource CardBorder}" BindingContext="{Binding Appointment}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding ServiceName}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource Ink}" />
+                    <Label Text="{Binding EmployeeName}" Style="{StaticResource MutedText}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Tarih" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Column="1" Text="{Binding DateText}" TextColor="{StaticResource Ink}" />
+                        <Label Grid.Row="1" Text="Saat" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding TimeText}" TextColor="{StaticResource Ink}" />
+                    </Grid>
+                    <Border BackgroundColor="{Binding StatusColor}" StrokeThickness="0" Padding="10,6" HorizontalOptions="Start" StrokeShape="RoundRectangle 8">
+                        <Label Text="{Binding StatusText}" TextColor="White" FontSize="12" />
+                    </Border>
+                    <Label Text="{Binding Note, TargetNullValue='Not eklenmemiş.'}" Style="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

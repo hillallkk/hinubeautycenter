@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run HinuBeautyCenter.Maui",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build HinuBeautyCenter.Maui",
+      "program": "${workspaceFolder}/HinuBeautyCenter.Maui/bin/Debug/net9.0-windows10.0.19041.0/win10-x64/HinuBeautyCenter.Maui.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/HinuBeautyCenter.Maui",
+      "stopAtEntry": false,
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

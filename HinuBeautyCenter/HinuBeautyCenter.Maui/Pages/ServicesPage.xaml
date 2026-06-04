@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.ServicesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Hizmetler"
+    BackgroundColor="{StaticResource Cream}">
+    <Grid Padding="18" RowDefinitions="Auto,Auto,*" RowSpacing="14">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Hizmet Kataloğu" Style="{StaticResource PageTitle}" />
+            <Label Text="Kategoriye göre filtreleyin veya hizmet adıyla arayın." Style="{StaticResource MutedText}" />
+        </VerticalStackLayout>
+        <Grid Grid.Row="1" ColumnDefinitions="*,160" ColumnSpacing="10">
+            <Border Style="{StaticResource InputBorder}">
+                <SearchBar Placeholder="Hizmet ara" Text="{Binding SearchText}" />
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource InputBorder}">
+                <Picker ItemsSource="{Binding Categories}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedCategory}" Title="Kategori" />
+            </Border>
+        </Grid>
+        <Grid Grid.Row="2">
+            <CollectionView ItemsSource="{Binding Services}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,12" Style="{StaticResource CardBorder}">
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6">
+                                <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="18" TextColor="{StaticResource Ink}" />
+                                <Label Grid.Column="1" Text="{Binding Price, StringFormat='{0:C0}'}" TextColor="{StaticResource Gold}" FontFamily="OpenSansSemibold" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Description}" Style="{StaticResource MutedText}" />
+                                <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="8">
+                                    <Border BackgroundColor="{StaticResource PowderPink}" StrokeThickness="0" Padding="10,4" StrokeShape="RoundRectangle 8">
+                                        <Label Text="{Binding Category}" TextColor="{StaticResource Rose}" FontSize="12" />
+                                    </Border>
+                                    <Border BackgroundColor="#FFF4D6" StrokeThickness="0" Padding="10,4" StrokeShape="RoundRectangle 8">
+                                        <Label Text="{Binding DurationMinute, StringFormat='{0} dk'}" TextColor="{StaticResource Gold}" FontSize="12" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </Grid>
+    </Grid>
+</ContentPage>

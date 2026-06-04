@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Ana Sayfa">
+    <ScrollView BackgroundColor="{StaticResource Cream}">
+        <VerticalStackLayout Padding="18" Spacing="18">
+            <Label Text="Hinu Beauty Center" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding WelcomeText}" Style="{StaticResource MutedText}" />
+
+            <Border HeightRequest="230" StrokeShape="RoundRectangle 8" StrokeThickness="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource PowderPink}" Offset="0" />
+                        <GradientStop Color="{StaticResource BlushPink}" Offset="0.5" />
+                        <GradientStop Color="{StaticResource SoftGold}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid Padding="22" RowDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Işıltını planla" FontSize="26" FontFamily="OpenSansSemibold" TextColor="{StaticResource Ink}" />
+                        <Label Text="Cilt bakımı, lazer, spa ve özel gün hazırlıkları için hızlı randevu." TextColor="{StaticResource Ink}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Row="1" Text="Randevu Al" Command="{Binding CreateAppointmentCommand}" HorizontalOptions="Start" />
+                </Grid>
+            </Border>
+
+            <Label Text="Kampanyalar" Style="{StaticResource SectionTitle}" />
+            <CollectionView ItemsSource="{Binding Promotions}" ItemsLayout="HorizontalList" HeightRequest="136">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border WidthRequest="230" Margin="0,0,12,0" Style="{StaticResource CardBorder}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Icon}" FontSize="24" TextColor="{Binding AccentColor}" />
+                                <Label Text="{Binding Title}" FontFamily="OpenSansSemibold" TextColor="{StaticResource Ink}" />
+                                <Label Text="{Binding Description}" Style="{StaticResource MutedText}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Popüler Hizmetler" Style="{StaticResource SectionTitle}" />
+            <CollectionView ItemsSource="{Binding PopularServices}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,12" Style="{StaticResource CardBorder}">
+                            <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12">
+                                <Border BackgroundColor="{StaticResource PowderPink}" StrokeThickness="0" StrokeShape="RoundRectangle 8" HeightRequest="48" WidthRequest="48">
+                                    <Label Text="✦" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{StaticResource Rose}" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                    <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" TextColor="{StaticResource Ink}" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource MutedText}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding Price, StringFormat='{0:C0}'}" TextColor="{StaticResource Gold}" FontFamily="OpenSansSemibold" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

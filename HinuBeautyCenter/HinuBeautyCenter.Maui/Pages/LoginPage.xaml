@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Giriş">
+    <ScrollView BackgroundColor="{StaticResource Cream}">
+        <VerticalStackLayout Padding="24" Spacing="18">
+            <Border HeightRequest="190" StrokeShape="RoundRectangle 8" StrokeThickness="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource PowderPink}" Offset="0" />
+                        <GradientStop Color="{StaticResource BlushPink}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource SoftGold}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Padding="20" Spacing="8" VerticalOptions="Center">
+                    <Label Text="Hinu Beauty Center" Style="{StaticResource PageTitle}" />
+                    <Label Text="Randevu sistemine hoş geldiniz" Style="{StaticResource MutedText}" />
+                    <Label Text="Bakım, güzellik ve spa hizmetlerinizi tek ekrandan yönetin." TextColor="{StaticResource Ink}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Giriş Yap" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry Placeholder="E-posta" Keyboard="Email" Text="{Binding Email}" />
+                    </Border>
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry Placeholder="Şifre" IsPassword="True" Text="{Binding Password}" />
+                    </Border>
+                    <Button Text="Giriş Yap" Command="{Binding LoginCommand}" />
+                    <Button Text="Yeni Hesap Oluştur" Style="{StaticResource SecondaryButton}" Command="{Binding RegisterCommand}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Name="PageRoot"
+    x:Class="HinuBeautyCenter.Maui.Pages.MyAppointmentsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Randevularım"
+    BackgroundColor="{StaticResource Cream}">
+    <Grid Padding="18" RowDefinitions="Auto,*" RowSpacing="14">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Randevularım" Style="{StaticResource PageTitle}" />
+            <Label Text="Randevularınızı görüntüleyin, detay açın veya sola kaydırarak iptal edin." Style="{StaticResource MutedText}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Appointments}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItem Text="İptal Et" BackgroundColor="#C65353" Command="{Binding BindingContext.CancelCommand, Source={x:Reference PageRoot}}" CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Margin="0,0,0,12" Style="{StaticResource CardBorder}">
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="8">
+                                <Label Text="{Binding ServiceName}" FontFamily="OpenSansSemibold" FontSize="18" TextColor="{StaticResource Ink}" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding StatusColor}" StrokeThickness="0" Padding="10,4" StrokeShape="RoundRectangle 8">
+                                    <Label Text="{Binding StatusText}" TextColor="White" FontSize="12" />
+                                </Border>
+                                <Label Grid.Row="1" Text="{Binding EmployeeName}" Style="{StaticResource MutedText}" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding DateText}" TextColor="{StaticResource Ink}" />
+                                <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="12">
+                                    <Label Text="{Binding TimeText}" TextColor="{StaticResource Gold}" FontFamily="OpenSansSemibold" />
+                                    <Button Text="Detay" Padding="12,6" MinimumHeightRequest="34" Command="{Binding BindingContext.DetailCommand, Source={x:Reference PageRoot}}" CommandParameter="{Binding .}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

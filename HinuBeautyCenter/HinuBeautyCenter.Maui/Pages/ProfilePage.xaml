@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HinuBeautyCenter.Maui.Pages.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Profil"
+    BackgroundColor="{StaticResource Cream}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="16">
+            <Label Text="Profil" Style="{StaticResource PageTitle}" />
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Border HeightRequest="82" WidthRequest="82" HorizontalOptions="Center" BackgroundColor="{StaticResource PowderPink}" StrokeThickness="0" StrokeShape="RoundRectangle 8">
+                        <Label Text="HB" HorizontalOptions="Center" VerticalOptions="Center" FontSize="26" FontFamily="OpenSansSemibold" TextColor="{StaticResource Rose}" />
+                    </Border>
+                    <Label Text="{Binding FullName}" HorizontalTextAlignment="Center" FontSize="20" FontFamily="OpenSansSemibold" TextColor="{StaticResource Ink}" />
+                    <Label Text="{Binding Email}" HorizontalTextAlignment="Center" Style="{StaticResource MutedText}" />
+                    <Border BackgroundColor="#FFF4D6" StrokeThickness="0" Padding="10,5" HorizontalOptions="Center" StrokeShape="RoundRectangle 8">
+                        <Label Text="{Binding Role}" TextColor="{StaticResource Gold}" />
+                    </Border>
+                    <Button Text="Şifre Değiştir" Command="{Binding ChangePasswordCommand}" />
+                    <Button Text="Çıkış Yap" Style="{StaticResource SecondaryButton}" Command="{Binding LogoutCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
